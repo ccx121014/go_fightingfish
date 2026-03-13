@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>正在跳转到 Fighting Fish</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- GSAP 动画库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#60A5FA',
+                        accent: '#1E40AF',
+                        light: '#EFF6FF',
+                        dark: '#1E293B'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .bg-gradient-blue {
+                background: linear-gradient(135deg, theme('colors.primary'), theme('colors.secondary'));
+            }
+            .transition-all-500 {
+                transition: all 0.5s ease;
+            }
+        }
+        
+        body {
+            background-color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        
+        .countdown-circle {
+            transform: rotate(-90deg);
+            transform-origin: center;
+        }
+        
+        .countdown-circle circle {
+            stroke-dasharray: 283;
+            stroke-dashoffset: 283;
+            transition: stroke-dashoffset 1s linear;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .btn-redirect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-redirect:after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-redirect:active:after {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .fish-icon {
+            animation: swim 3s ease-in-out infinite;
+        }
+        
+        @keyframes swim {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-10px) rotate(5deg);
+            }
+            50% {
+                transform: translateY(0) rotate(0deg);
+            }
+            75% {
+                transform: translateY(10px) rotate(-5deg);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+    <!-- 背景装饰 -->
+    <div class="fixed inset-0 -z-10 overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-blue-50 to-indigo-50"></div>
+        <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse-slow"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-indigo-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse-slow" style="animation-delay: 1s;"></div>
+    </div>
+    
+    <!-- 主内容 -->
+    <div class="max-w-md w-full bg-white rounded-2xl shadow-xl p-8 fade-in">
+        <div class="flex flex-col items-center mb-8">
+            <!-- Logo/图标 -->
+            <div class="relative mb-6">
+                <div class="w-24 h-24 rounded-full bg-gradient-blue flex items-center justify-center shadow-lg">
+                    <i class="fa fa-tint text-white text-4xl fish-icon"></i>
+                </div>
+                <!-- 倒计时圆环 -->
+                <div class="absolute -top-1 -left-1 w-26 h-26 countdown-circle">
+                    <svg width="104" height="104" viewBox="0 0 104 104">
+                        <circle cx="52" cy="52" r="50" fill="none" stroke="#E2E8F0" stroke-width="3"></circle>
+                        <circle id="countdown-progress" cx="52" cy="52" r="50" fill="none" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"></circle>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- 标题 -->
+            <h1 class="text-3xl font-bold text-dark text-center mb-2">正在跳转到 Fighting Fish</h1>
+            <p class="text-gray-500 text-center mb-6">您将在 <span id="countdown" class="font-semibold text-primary">5</span> 秒后自动跳转</p>
+            
+            <!-- 跳转按钮 -->
+            <button id="redirect-btn" class="btn-redirect w-full py-3 px-6 bg-gradient-blue text-white font-medium rounded-lg shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-opacity-50 transition-all-500 flex items-center justify-center">
+                <i class="fa fa-arrow-right mr-2"></i>
+                立即前往
+            </button>
+            
+            <!-- 备用链接 -->
+            <div class="mt-6 text-center">
+                <p class="text-sm text-gray-500">如果没有自动跳转，请点击下方链接：</p>
+                <a href="https://fightingfish.onrender.com/" target="_blank" rel="noopener noreferrer" class="text-primary hover:text-accent font-medium transition-all-500 inline-flex items-center mt-1">
+                    <span>https://fightingfish.onrender.com/</span>
+                    <i class="fa fa-external-link ml-1 text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 页脚 -->
+    <footer class="mt-8 text-center text-gray-400 text-sm">
+        <p>© 2025 跳转页面 - 设计与开发</p>
+    </footer>
+    
+    <script>
+        // 页面加载动画
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.to('.fade-in', {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                ease: 'power2.out'
+            });
+        });
+        
+        // 倒计时功能
+        const countdownElement = document.getElementById('countdown');
+        const countdownProgress = document.getElementById('countdown-progress');
+        let countdown = 5;
+        
+        // 设置初始圆环状态
+        updateProgress(1);
+        
+        const countdownInterval = setInterval(() => {
+            countdown--;
+            countdownElement.textContent = countdown;
+            
+            // 更新进度圆环
+            const progress = countdown / 5;
+            updateProgress(progress);
+            
+            if (countdown <= 0) {
+                clearInterval(countdownInterval);
+                redirectToTarget();
+            }
+        }, 1000);
+        
+        // 更新圆环进度
+        function updateProgress(progress) {
+            const circumference = 2 * Math.PI * 50;
+            const offset = circumference - (progress * circumference);
+            countdownProgress.style.strokeDashoffset = offset;
+        }
+        
+        // 跳转函数
+        function redirectToTarget() {
+            window.location.href = 'https://fightingfish.onrender.com/';
+        }
+        
+        // 绑定按钮点击事件
+        document.getElementById('redirect-btn').addEventListener('click', () => {
+            clearInterval(countdownInterval);
+            redirectToTarget();
+        });
+    </script>
+</body>
+</html>
